@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- 상단 제목 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="24dp"
+            android:gravity="center"
+            android:text="반려동물 등록"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_section"
+            android:textStyle="bold" />
+
+        <!-- 뒤로가기 버튼 -->
+        <TextView
+            android:id="@+id/btnPetRegisterBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:background="@drawable/bg_surface_round"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
+            android:text="← 뒤로"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_secondary" />
+
+        <!-- 이름 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="이름 *"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_secondary"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etPetName"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/control_height"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_input_round"
+            android:hint="보리"
+            android:inputType="textPersonName"
+            android:paddingHorizontal="14dp"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_hint"
+            android:textSize="@dimen/text_body" />
+
+        <!-- 종 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="종 *"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_secondary"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etPetType"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/control_height"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_input_round"
+            android:hint="강아지 · 골든 리트리버"
+            android:inputType="text"
+            android:paddingHorizontal="14dp"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_hint"
+            android:textSize="@dimen/text_body" />
+
+        <!-- 특이사항 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="특이사항"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_secondary"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etPetNote"
+            android:layout_width="match_parent"
+            android:layout_height="110dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_input_round"
+            android:gravity="top|start"
+            android:hint="알레르기, 복용 중인 약 등을 입력해 주세요"
+            android:inputType="textMultiLine"
+            android:padding="14dp"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_hint"
+            android:textSize="@dimen/text_body" />
+
+        <!-- 등록하기 버튼 -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnRegister"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/control_height"
+            android:layout_marginTop="28dp"
+            android:background="@drawable/bg_button_coral_round"
+            android:stateListAnimator="@null"
+            android:text="등록하기"
+            android:textColor="@color/surface"
+            android:textSize="@dimen/text_body"
+            android:textStyle="bold" />
+
+        <!-- 가족 초대 받기 / 건너뛰기 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:gravity="center"
+            android:text="가족에게 초대받으셨나요?"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_secondary" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnJoinFamily"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/control_height"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_button_green_round"
+            android:stateListAnimator="@null"
+            android:text="건너뛰고 초대 코드 입력하기"
+            android:textColor="@color/surface"
+            android:textSize="@dimen/text_body"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</ScrollView>

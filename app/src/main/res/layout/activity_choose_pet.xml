@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_background"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingVertical="12dp">
+
+        <TextView
+            android:id="@+id/btnChooserBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/bg_surface_round"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
+            android:text="← 뒤로"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_caption" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="반려동물을 선택해 주세요"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_title"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnLogout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_surface_round"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
+            android:text="로그아웃"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_caption" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvEmptyPets"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="24dp"
+        android:text="등록된 동물이 없습니다. 초대 코드 없이 혼자 사용할 동물을 등록할 수 있습니다."
+        android:textColor="@color/text_secondary"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tvPetLoadError"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp"
+        android:textColor="@color/strawberry_dark"
+        android:textSize="@dimen/text_caption"
+        android:visibility="gone" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnAddPet"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_button_coral_round"
+        android:stateListAnimator="@null"
+        android:text="초대 없이 새 동물 등록 / 혼자 사용"
+        android:textColor="@color/surface"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="내 동물 선택"
+        android:textColor="@color/cocoa"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <ProgressBar
+        android:id="@+id/pbPetSelection"
+        style="?android:attr/progressBarStyleSmall"
+        android:layout_width="32dp"
+        android:layout_height="@dimen/touch_target"
+        android:layout_gravity="center_horizontal"
+        android:visibility="gone" />
+
+    <ListView
+        android:id="@+id/lvPets"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@color/warm_border"
+        android:dividerHeight="1dp" />
+
+    <EditText
+        android:id="@+id/etJoinCode"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/control_height"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_input_round"
+        android:hint="선택 사항: 가족에게 받은 8자리 초대 코드"
+        android:inputType="textCapCharacters"
+        android:maxLength="8"
+        android:paddingHorizontal="12dp"
+        android:textColor="@color/text_primary" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnJoinWithCode"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/control_height"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_button_green_round"
+        android:stateListAnimator="@null"
+        android:text="초대 코드로 가족 동물에 참여 (선택)"
+        android:textColor="@color/surface"
+        android:textStyle="bold" />
+
+</LinearLayout>

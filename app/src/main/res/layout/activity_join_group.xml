@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_background"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="48dp"
+        android:gravity="center"
+        android:text="가족 초대 받기"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/text_title"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:text="가족에게 받은 8자리 초대 코드를 입력해 주세요.\n별도로 반려동물을 등록할 필요가 없습니다."
+        android:textColor="@color/text_secondary"
+        android:textSize="@dimen/text_body" />
+
+    <EditText
+        android:id="@+id/etJoinGroupCode"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/control_height"
+        android:layout_marginTop="32dp"
+        android:background="@drawable/bg_input_round"
+        android:gravity="center"
+        android:hint="예: A1B2C3D4"
+        android:inputType="textCapCharacters"
+        android:maxLength="8"
+        android:paddingHorizontal="14dp"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/text_section"
+        android:textStyle="bold" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnJoinGroupSubmit"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/control_height"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_button_coral_round"
+        android:stateListAnimator="@null"
+        android:text="초대 코드로 참여하기"
+        android:textColor="@color/surface"
+        android:textSize="@dimen/text_body"
+        android:textStyle="bold" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnBackToPetRegister"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/control_height"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_button_green_round"
+        android:stateListAnimator="@null"
+        android:text="내 반려동물 직접 등록하기"
+        android:textColor="@color/surface"
+        android:textSize="@dimen/text_body"
+        android:textStyle="bold" />
+
+</LinearLayout>
+

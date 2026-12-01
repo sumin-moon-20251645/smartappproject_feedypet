@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "413917154815",
+    "project_id": "feedypet-a75bb",
+    "storage_bucket": "feedypet-a75bb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:413917154815:android:8930b4d8194f58534dabca",
+        "android_client_info": {
+          "package_name": "com.msm.test1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDAMWKxTaXnFHamC3HG2ZnSrQzh05U1aqc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:413917154815:android:d3a0fa00eaf6ddd24dabca",
+        "android_client_info": {
+          "package_name": "com.nhl.animal2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDAMWKxTaXnFHamC3HG2ZnSrQzh05U1aqc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

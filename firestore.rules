@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isMember(groupId) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid));
+    }
+
+    function isOwner(groupId) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/groups/$(groupId))
+        && get(/databases/$(database)/documents/groups/$(groupId)).data.ownerUid == request.auth.uid;
+    }
+
+    function isMemberAfter(groupId) {
+      return isMember(groupId)
+        || (signedIn()
+          && existsAfter(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid)));
+    }
+
+    function inviteMatches(groupId, code) {
+      return code is string
+        && exists(/databases/$(database)/documents/invites/$(code))
+        && get(/databases/$(database)/documents/invites/$(code)).data.groupId == groupId
+        && get(/databases/$(database)/documents/invites/$(code)).data.expiresAt > request.time.toMillis();
+    }
+
+    match /invites/{code} {
+      allow get: if signedIn() && resource.data.expiresAt > request.time.toMillis();
+      allow list: if false;
+      allow create: if signedIn()
+        && isMember(request.resource.data.groupId)
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.expiresAt is int;
+      allow update, delete: if false;
+    }
+
+    match /users/{uid}/groups/{groupId} {
+      allow read, write: if signedIn() && (request.auth.uid == uid || isOwner(groupId));
+    }
+
+    match /users/{uid}/profile/{profileId} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /users/{uid}/pets/{petId} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+
+      match /{legacyPath=**} {
+        allow read, write: if signedIn() && request.auth.uid == uid;
+      }
+    }
+
+    match /groups/{groupId} {
+      allow read: if isMember(groupId) || isOwner(groupId);
+      allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid;
+      allow update: if (isMember(groupId)
+        || (signedIn() && resource.data.ownerUid == request.auth.uid))
+        && request.resource.data.ownerUid == resource.data.ownerUid;
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+
+      match /members/{memberUid} {
+        allow read: if isMember(groupId)
+          || isOwner(groupId)
+          || (signedIn() && request.auth.uid == memberUid);
+        allow create: if signedIn()
+          && request.auth.uid == memberUid
+          && (
+            (
+              request.resource.data.inviteCode == ""
+              && getAfter(/databases/$(database)/documents/groups/$(groupId)).data.ownerUid == request.auth.uid
+            )
+            || inviteMatches(groupId, request.resource.data.inviteCode)
+          );
+        allow update: if isMember(groupId) && request.auth.uid == memberUid;
+        allow delete: if isMember(groupId)
+          && (request.auth.uid == memberUid
+            || get(/databases/$(database)/documents/groups/$(groupId)).data.ownerUid == request.auth.uid);
+      }
+
+      match /pets/{petPath=**} {
+        allow read, write: if isMemberAfter(groupId) || isOwner(groupId);
+      }
+    }
+  }
+}

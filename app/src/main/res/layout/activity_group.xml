@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_background"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="그룹"
+                android:textColor="@color/text_primary"
+                android:fontFamily="@font/cafe24_ssurround_air"
+                android:textSize="@dimen/text_title"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="가족과 함께 여러 반려동물을 한 그룹에서 관리할 수 있습니다."
+                android:textColor="@color/text_secondary"
+                android:fontFamily="@font/cafe24_ssurround_air"
+                android:textSize="@dimen/text_secondary" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="내 프로필"
+                android:textColor="@color/cocoa"
+                android:textSize="@dimen/text_section"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/etNickname"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/control_height"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_input_round"
+                android:hint="그룹에서 사용할 닉네임"
+                android:inputType="textPersonName"
+                android:maxLength="24"
+                android:paddingHorizontal="14dp"
+                android:textColor="@color/text_primary" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="프로필 아이콘 선택"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_secondary" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/llAvatarChoices"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnSaveProfile"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/control_height"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_button_green_round"
+                android:stateListAnimator="@null"
+                android:text="닉네임과 아이콘 저장"
+                android:textColor="@color/surface"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:text="함께 돌보는 반려동물"
+                android:textColor="@color/cocoa"
+                android:textSize="@dimen/text_section"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/llGroupPets"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnAddGroupPet"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/control_height"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_button_green_round"
+                android:stateListAnimator="@null"
+                android:text="+ 이 그룹에 반려동물 추가"
+                android:textColor="@color/surface"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:text="그룹 구성원"
+                android:textColor="@color/cocoa"
+                android:textSize="@dimen/text_section"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/llGroupMembers"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnCreateInvite"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/control_height"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_button_green_round"
+                android:stateListAnimator="@null"
+                android:text="초대 코드 생성"
+                android:textColor="@color/surface"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvInviteCode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="12dp"
+                android:textColor="@color/cocoa"
+                android:textSize="@dimen/text_body" />
+
+            <EditText
+                android:id="@+id/etInviteCode"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/control_height"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_input_round"
+                android:hint="받은 8자리 초대 코드"
+                android:inputType="textCapCharacters"
+                android:maxLength="8"
+                android:paddingHorizontal="14dp"
+                android:textColor="@color/text_primary" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnJoinGroup"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/control_height"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_button_coral_round"
+                android:stateListAnimator="@null"
+                android:text="초대 코드 입력 및 참여"
+                android:textColor="@color/surface"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </ScrollView>
+
+    <include layout="@layout/layout_bottom_nav" />
+</LinearLayout>

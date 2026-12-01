@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- 강아지 발바닥 패드 (큰 메인 패드) -->
+    <path
+        android:fillColor="#E87A5D"
+        android:pathData="M12,14c-2.21,0 -4,1.79 -4,4s1.79,4 4,4 4,-1.79 4,-4 -1.79,-4 -4,-4z" />
+
+    <!-- 발가락 1 (왼쪽 위) -->
+    <path
+        android:fillColor="#E87A5D"
+        android:pathData="M6.5,10c-1.1,0 -2,0.9 -2,2s0.9,2 2,2 2,-0.9 2,-2 -0.9,-2 -2,-2z" />
+
+    <!-- 발가락 2 (가운데 왼쪽) -->
+    <path
+        android:fillColor="#E87A5D"
+        android:pathData="M10,6.5c-1.1,0 -2,0.9 -2,2s0.9,2 2,2 2,-0.9 2,-2 -0.9,-2 -2,-2z" />
+
+    <!-- 발가락 3 (가운데 오른쪽) -->
+    <path
+        android:fillColor="#E87A5D"
+        android:pathData="M14,6.5c-1.1,0 -2,0.9 -2,2s0.9,2 2,2 2,-0.9 2,-2 -0.9,-2 -2,-2z" />
+
+    <!-- 발가락 4 (오른쪽 위) -->
+    <path
+        android:fillColor="#E87A5D"
+        android:pathData="M17.5,10c-1.1,0 -2,0.9 -2,2s0.9,2 2,2 2,-0.9 2,-2 -0.9,-2 -2,-2z" />
+</vector>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="app_background">#FFFBF9F1</color>
+    <color name="surface">#FFFFFFFF</color>
+    <color name="cocoa">#FF333333</color>
+    <color name="cocoa_soft">#FF4A6B5D</color>
+    <color name="strawberry">#FFEE6343</color>
+    <color name="strawberry_dark">#FFB3261E</color>
+    <color name="strawberry_light">#FFFFECE8</color>
+    <color name="cream">#FFF6EFDE</color>
+    <color name="warm_border">#FFE8E6DE</color>
+    <color name="text_primary">#FF222222</color>
+    <color name="text_secondary">#FF4A4A4A</color>
+    <color name="text_hint">#FF626262</color>
+    <color name="success">#FF247C49</color>
+    <color name="success_light">#FFE5F5E9</color>
+    <color name="chip_warm">#FFEEF4EC</color>
+    <color name="chip_cocoa">#FFF2E8E3</color>
+</resources>
